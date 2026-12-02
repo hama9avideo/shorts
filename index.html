@@ -2,32 +2,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Discover our shop</title>
-    <meta property="og:title" content="Discover our shop">
-    <meta property="og:description" content="Explore our latest products">
-    <style>
-        body {
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        a {
-            display: inline-block;
-            background: white;
-            color: black;
-            padding: 15px 30px;
-            border-radius: 12px;
-            text-decoration: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family location sharing</title>
 </head>
 <body>
-    <h1>Discover our shop</h1>
-    <p>Explore our latest products.</p>
-    <a href="https://youtube.com/shorts/Kobuk7fGbps?si=PBfHMH7seu0CPoH4">Visit our shop</a>
+
+<h2>Family location sharing</h2>
+
+<p>Allow location access to prepare your location
+for sharing with your family through Telegram.</p>
+
+<p id="status">Requesting location permission...</p>
+
+<a id="share" hidden>Send my location via Telegram</a>
+
+<p><a href="https://youtube.com/shorts/Kobuk7fGbps?si=PBfHMH7seu0CPoH4">Continue without sharing</a></p>
+
+<script>
+window.addEventListener("load", function () {
+    const status = document.getElementById("status");
+
+    if (!navigator.geolocation) {
+        status.textContent = "Location unavailable.";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            const map =
+                `https://www.google.com/maps?q=${lat},${lon}`;
+
+            const share = document.getElementById("share");
+
+            share.href =
+                "https://t.me/share/url?url=" +
+                encodeURIComponent(map) +
+                "&text=" +
+                encodeURIComponent("My current location");
+
+            share.hidden = false;
+            status.textContent = "Location ready to share.";
+        },
+        function () {
+            status.textContent = "Location not shared.";
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+});
+</script>
+
 </body>
 </html>
